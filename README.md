@@ -130,3 +130,12 @@ Controller Connected*.
 - **Barrel Blast Patch / City Folk Patch** — the GameCube pad technique.
 
 See [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it works.
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
