@@ -12,14 +12,15 @@ overwritten by the OS early on).  Each feature gets a fixed window so the
 patches can be combined freely.  The GameCube controller hooks keep a few bytes
 of state in a zeroed gap of the game's own first text section (STATE).
 """
+
 CAVE_BASE = 0x80001820
 CAVE_LIMIT = 0x80003000
 
-CC_BASE = 0x80001820          # Classic Controller hook trampolines
+CC_BASE = 0x80001820  # Classic Controller hook trampolines
 CC_END = 0x80001C00
-GC_BASE = 0x80001C00          # GameCube controller hook trampolines
+GC_BASE = 0x80001C00  # GameCube controller hook trampolines
 GC_END = 0x80003000
 
-WINDOWS = {'cc': (CC_BASE, CC_END), 'gc': (GC_BASE, GC_END)}
+WINDOWS = {"cc": (CC_BASE, CC_END), "gc": (GC_BASE, GC_END)}
 
-STATE = 0x80005D40            # zero in the retail DOL (0x80005AB4-0x80005F80 is padding)
+STATE = 0x80005D40  # zero in the retail DOL (0x80005AB4-0x80005F80 is padding)
