@@ -15,6 +15,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import features
 import patcher
+import preflight
 from dol import Dol
 from regions import REGIONS
 
@@ -87,6 +88,7 @@ def patch_gate(fst, log):
 def run_patch(image_path, log, done, which=("cc", "gc")):
     """Patch `image_path` in place.  `which` names the features."""
     try:
+        preflight.check_type(image_path)
         wit = find_wit()
         if wit is None:
             raise RuntimeError("wit (Wiimms ISO Tool) not found: not bundled with this build and not on PATH")
@@ -100,6 +102,7 @@ def run_patch(image_path, log, done, which=("cc", "gc")):
             prefix=".otherm_patch_", dir=os.path.dirname(os.path.abspath(image_path))
         ) as tmp:
             fst = os.path.join(tmp, "fst")
+            preflight.check_space(image_path, tmp)
             log("extracting %s..." % os.path.basename(image_path))
             r = subprocess.run(
                 [wit, "extract", image_path, "--dest", fst, "--psel", "data", "--overwrite", "-q"],
@@ -151,6 +154,7 @@ def run_patch(image_path, log, done, which=("cc", "gc")):
             if not todo and not gate:
                 raise RuntimeError("nothing left to add: the selected patches are already in this disc.")
 
+            preflight.check_space(image_path, tmp, fst)
             staged = os.path.join(tmp, "patched.img")
             log("rebuilding...")
             cmd = [wit, "copy", fst, "--dest", staged, fmt, "--overwrite", "-q"]
