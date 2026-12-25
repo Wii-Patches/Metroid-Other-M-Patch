@@ -19,6 +19,10 @@ from dol import Dol
 from regions import REGIONS
 
 
+# Windows can still hold a file in the temporary folder; failing to delete it must not fail the patch.
+CLEANUP = {"ignore_cleanup_errors": True} if sys.version_info >= (3, 10) else {}
+
+
 def find_wit():
     """A wit bundled with this app (PyInstaller build) wins over PATH.
 
@@ -98,7 +102,7 @@ def run_patch(image_path, log, done, which=("cc", "gc")):
         # next to the image: a disc is several GB, and the system temp volume is often small
         with tempfile.TemporaryDirectory(
             prefix=".otherm_patch_", dir=os.path.dirname(os.path.abspath(image_path))
-        ) as tmp:
+        , **CLEANUP) as tmp:
             tmp = os.path.realpath(tmp)  # no 8.3 short names for wit
             fst = os.path.join(tmp, "fst")
             log("extracting %s..." % os.path.basename(image_path))
