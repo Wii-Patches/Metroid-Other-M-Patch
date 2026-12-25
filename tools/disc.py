@@ -101,8 +101,8 @@ def run_patch(image_path, log, done, which=("cc", "gc")):
 
         # next to the image: a disc is several GB, and the system temp volume is often small
         with tempfile.TemporaryDirectory(
-            prefix=".otherm_patch_", dir=os.path.dirname(os.path.abspath(image_path))
-        , **CLEANUP) as tmp:
+            prefix=".otherm_patch_", dir=os.path.dirname(os.path.abspath(image_path)), **CLEANUP
+        ) as tmp:
             tmp = os.path.realpath(tmp)  # no 8.3 short names for wit
             fst = os.path.join(tmp, "fst")
             log("extracting %s..." % os.path.basename(image_path))
