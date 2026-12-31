@@ -131,7 +131,7 @@ Controller Connected*.
 
 See [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it works.
 
-Copyright (c) 2026 quatric
+Copyright (c) 2026-2027 quatric
 
 
 ---
